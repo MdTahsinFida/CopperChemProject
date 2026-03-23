@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Copper 101 - Md Tahsin Fida</title>
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card: #1a1a1a;
+            --copper: #b87333;
+            --highlight: #ff9248;
+            --text: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .scene {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 40px;
+            box-sizing: border-box;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .active { display: flex; }
+
+        .info-box {
+            background: var(--card);
+            padding: 30px;
+            border-left: 5px solid var(--copper);
+            border-radius: 12px;
+            width: 85%;
+            max-width: 900px;
+            font-size: 1.3rem;
+            line-height: 1.5;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 10px; color: var(--copper); }
+        .subtitle { font-size: 2rem; color: var(--highlight); margin-bottom: 40px; font-weight: 300; }
+
+        .quiz-wrapper { display: flex; width: 100%; height: 85%; gap: 20px; }
+        .quiz-main { flex: 2; background: var(--card); border-radius: 15px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; position: relative; }
+        .leaderboard-side { flex: 1; background: rgba(0,0,0,0.6); border-radius: 15px; padding: 20px; border: 1px solid #333; overflow-y: auto; }
+
+        .question-text { font-size: 1.8rem; font-weight: bold; margin-bottom: 20px; min-height: 80px; color: var(--text); }
+        .answer-text { font-size: 1.6rem; color: var(--highlight); visibility: hidden; margin-bottom: 30px; border: 2px dashed var(--highlight); padding: 15px; border-radius: 10px; background: rgba(255,146,72,0.05); }
+
+        .score-entry { display: flex; justify-content: space-between; padding: 12px; background: rgba(255,255,255,0.05); margin-bottom: 8px; border-radius: 6px; border-bottom: 1px solid #333; }
+        .score-entry:nth-child(1) { border: 1px solid gold; color: gold; background: rgba(255,215,0,0.1); }
+
+        input, button { padding: 12px 20px; font-size: 1rem; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s; }
+        button { background: var(--copper); color: white; font-weight: bold; margin: 5px; }
+        button:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+        .nav-container { position: absolute; bottom: 30px; right: 30px; display: flex; gap: 15px; }
+        .prev-btn { background: #333; }
+        .prev-btn:hover { background: #444; }
+
+        ul { margin: 0; padding-left: 25px; }
+        li { margin-bottom: 12px; }
+        .prize-box { font-size: 1.5rem; margin-top: 20px; color: gold; }
+    </style>
+</head>
+<body>
+
+    <div id="s0" class="scene active">
+        <h1 style="font-size: 5.5rem;">COPPER 101</h1>
+        <div class="subtitle">Presented by Md Tahsin Fida</div>
+        <div class="nav-container"><button onclick="go(1)">Start Presentation &rarr;</button></div>
+    </div>
+
+    <div id="s1" class="scene">
+        <h1>1. Atomic Identity</h1>
+        <div class="info-box"><ul><li><strong>Element:</strong> Copper (Cu)</li><li><strong>Atomic Number:</strong> 29</li><li><strong>Atomic Mass:</strong> 63.546 amu</li><li><strong>Position:</strong> Period 4, Group 11</li><li><strong>Name:</strong> From "Cuprum" (Cyprus)</li><li><strong>Isotopes:</strong> Two stable: Cu-63 and Cu-65</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(0)">&larr; Back</button><button onclick="go(2)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s2" class="scene">
+        <h1>2. Physical Properties</h1>
+        <div class="info-box"><ul><li><strong>Melting Point:</strong> 1085°C</li><li><strong>Boiling Point:</strong> 2562°C</li><li><strong>Density:</strong> 8.96 g/cm³</li><li><strong>Ductility:</strong> Pulls into wires</li><li><strong>Conductivity:</strong> #2 in the world</li><li><strong>Softness:</strong> 3.0 Mohs</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(1)">&larr; Back</button><button onclick="go(3)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s3" class="scene">
+        <h1>3. Chemical Behavior</h1>
+        <div class="info-box"><ul><li><strong>Oxidation:</strong> Turns green (Patina)</li><li><strong>Magnetism:</strong> Diamagnetic</li><li><strong>Reactivity:</strong> Safe for water pipes</li><li><strong>Flame Test:</strong> Blue-green flame</li><li><strong>Corrosion:</strong> Green layer protects metal</li><li><strong>Conductivity #2:</strong> Silver is #1</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(2)">&larr; Back</button><button onclick="go(4)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s4" class="scene">
+        <h1>4. Ancient History</h1>
+        <div class="info-box"><ul><li><strong>Timeline:</strong> Used for 10,000 years</li><li><strong>First Metal:</strong> First ever melted/molded</li><li><strong>Native Metal:</strong> Found as pure chunks</li><li><strong>Ancient Tech:</strong> Egyptian mirrors/pipes</li><li><strong>Smelting:</strong> Extracted using high-heat fires</li><li><strong>Jewelry:</strong> Ancient red-gold rings</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(3)">&larr; Back</button><button onclick="go(5)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s5" class="scene">
+        <h1>5. Modern Infrastructure</h1>
+        <div class="info-box"><ul><li><strong>Electrical:</strong> House wiring & cables</li><li><strong>Computers:</strong> Heat sinks for CPUs</li><li><strong>Electric Vehicles:</strong> 180 lbs per EV</li><li><strong>Plumbing:</strong> Anti-germ water pipes</li><li><strong>Internet:</strong> DSL data lines</li><li><strong>Renewables:</strong> Solar & Wind tech</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(4)">&larr; Back</button><button onclick="go(6)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s6" class="scene">
+        <h1>6. Health & Biology</h1>
+        <div class="info-box"><ul><li><strong>Survival:</strong> Essential trace mineral</li><li><strong>Blood:</strong> Makes red blood cells</li><li><strong>Germ Killer:</strong> Antimicrobial contact</li><li><strong>Hospitals:</strong> Copper doorknobs</li><li><strong>Marine:</strong> Stops barnacle growth</li><li><strong>Food:</strong> Nuts & Dark Chocolate</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(5)">&larr; Back</button><button onclick="go(7)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s7" class="scene">
+        <h1>7. Industrial Facts</h1>
+        <div class="info-box"><ul><li><strong>Top Producer:</strong> Chile</li><li><strong>The Copper State:</strong> Arizona (60% of US)</li><li><strong>Recycling:</strong> 100% reusable</li><li><strong>Supply:</strong> 80% ever mined is still in use</li><li><strong>Mining:</strong> Open-pit mines</li><li><strong>Energy:</strong> Saves 85% energy to recycle</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(6)">&larr; Back</button><button onclick="go(8)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s8" class="scene">
+        <h1>8. Money & Vending</h1>
+        <div class="info-box"><ul><li><strong>Pennies:</strong> Zinc with copper skin</li><li><strong>Quarters:</strong> Copper core</li><li><strong>US Nickel:</strong> 75% Copper</li><li><strong>Vending:</strong> Checks conductivity</li><li><strong>Signature:</strong> Rejects fake speeds</li><li><strong>Melt Value:</strong> Pre-1982 pennies</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(7)">&larr; Back</button><button onclick="go(9)">Next &rarr;</button></div>
+    </div>
+
+    <div id="s9" class="scene">
+        <h1>9. Statue & Home Stats</h1>
+        <div class="info-box"><ul><li><strong>Lady Liberty:</strong> 80 tons of copper</li><li><strong>Average Home:</strong> 400 lbs inside</li><li><strong>Smartphones:</strong> 15 grams per phone</li><li><strong>Roofing:</strong> Lasts 100+ years</li><li><strong>Rose Gold:</strong> Gold + Copper alloy</li><li><strong>Ductility:</strong> 1kg = 1km wire</li></ul></div>
+        <div class="nav-container"><button class="prev-btn" onclick="go(8)">&larr; Back</button><button onclick="startQuiz()" style="background:#2e7d32;">START COMPETITION &rarr;</button></div>
+    </div>
+
+    <div id="quiz" class="scene">
+        <div class="quiz-wrapper">
+            <div class="quiz-main">
+                <div id="count" style="color: #666; font-weight: bold; margin-bottom: 10px;">Question 1 / 50</div>
+                <div class="question-text" id="qText">Ready?</div>
+                <button onclick="document.getElementById('aText').style.visibility = 'visible'" style="background:#444;">Show Answer</button>
+                <div class="answer-text" id="aText">Answer</div>
+                <button onclick="nextQ()" style="margin-top:20px; padding: 15px 30px;">Next Question &rarr;</button>
+            </div>
+            <div class="leaderboard-side">
+                <h2 style="text-align:center; color:var(--copper); margin-top:0;">Leaderboard</h2>
+                <div style="display:flex; gap:10px; margin-bottom:15px;">
+                    <input type="text" id="nameIn" placeholder="Student Name" style="flex:1;">
+                    <button onclick="score()">+1 Pt</button>
+                </div>
+                <button onclick="resetBoard()" style="background:#444; width:100%; padding:5px; font-size:0.8rem; margin-bottom:15px;">Clear Board</button>
+                <div id="board"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sEnd" class="scene">
+        <h1 style="font-size: 5rem;">🏆 GAME OVER 🏆</h1>
+        <div class="subtitle">Congratulations to our Winners!</div>
+        <div class="prize-box">
+            <p>🥇 1st Place: 3 Sticks of Gum</p>
+            <p>🥈 2nd Place: 2 Sticks of Gum</p>
+            <p>🥉 3rd Place: 1 Stick of Gum</p>
+        </div>
+        <div id="finalBoard" style="margin-top: 30px; width: 300px;"></div>
+        <button onclick="location.reload()" style="margin-top:40px;">Restart Everything</button>
+    </div>
+
+    <script>
+        // PASTE YOUR DISCORD WEBHOOK URL HERE
+        const WEBHOOK_URL = "https://discordapp.com/api/webhooks/1485519323635253278/e91nT3HT8NQLNjbD-6tEpep76dECyADbW2i-bdeuhfg4FI0PzavkITCHZ35J2KCcvhb7";
+
+        let qIdx = 0; let points = {};
+        const data = [
+            ["(2 PTS) If you have 10,627 mol of Copper, what is the molar mass?", "63.546 g/mol"],
+            ["(2 PTS) A block of Copper has a volume of 5 cm³. Since density is 8.96, what is the mass?", "44.8g"],
+            ["(2 PTS) If you have 17.92g of Copper (D = 8.96), what is its volume in cm³?", "2 cm³"],
+            ["(2 PTS) How many valence electrons does a neutral Copper atom have?", "1"],
+            ["(2 PTS) What are the exact coordinates (Period and Group) of Copper?", "Period 4, Group 11"],
+            ["(2 PTS) What is the molar mass of Copper (including units)?", "63.546 g/mol"],
+            ["(2 PTS) Name another element in Group 11 that behaves like Copper.", "Silver or Gold"],
+            ["(2 PTS) What is the specific melting point of Copper in Celsius?", "1,085°C"],
+            ["(2 PTS) Copper is in the middle of the table. What is that 'block' called?", "Transition Metals"],
+            ["(2 PTS) If a cube of Copper has a mass of 179.2g and density of 8.96, what is the volume?", "20 cm³"],
+            ["(2 PTS) Copper is #2. Why isn't #1 (Silver) used for house wires?", "Cost (Silver is too expensive)"],
+            ["(2 PTS) How does Copper's high thermal conductivity save a CPU?", "Moves heat away to air faster"],
+            ["(2 PTS) How many total electrons does a neutral Copper atom have?", "29"],
+            ["(2 PTS) If you have 127.092g of Copper, how many mol do you have?", "2 mol"],
+            ["(2 PTS) How does a vending machine find a fake coin?", "Tests conductivity signature"],
+            ["(2 PTS) If you have 31.75g of Copper, how many mol do you have?", "0.5 mol"],
+            ["(2 PTS) Why is Copper used for outdoor roofs instead of Iron?", "Patina layer protects it"],
+            ["(2 PTS) Is the 'Patina' (turning green) a physical or chemical change?", "Chemical Change"],
+            ["(2 PTS) How do jewelers make 'Rose Gold' look pink using Copper?", "Alloying gold with Copper"],
+            ["(2 PTS) Which element is the ONLY one that conducts better than Copper?", "Silver"],
+            ["What is the historical nickname for Group 11? (Hint: Money/History)", "The Coinage Metals"],
+            ["What is the chemical symbol for Copper?", "Cu"],
+            ["What is the atomic number of Copper?", "29"],
+            ["What is the atomic mass of Copper?", "63.546 amu"],
+            ["What language does the name 'Cuprum' come from?", "Latin"],
+            ["Which island was Copper named after?", "Cyprus"],
+            ["Copper has two stable versions. What are these called?", "Isotopes (Cu-63 and Cu-65)"],
+            ["What state of matter is Copper at room temp?", "Solid"],
+            ["What is the boiling point of Copper?", "2,562°C"],
+            ["What is the density of Copper?", "8.96 g/cm³"],
+            ["What does 'Ductility' mean?", "Can be stretched into wires"],
+            ["What happens when Copper reacts with air/moisture?", "Turns green (Oxidation)"],
+            ["Is Copper attracted to magnets?", "No (Diamagnetic)"],
+            ["Why is it used for water pipes?", "Doesn't react with water/kills germs"],
+            ["What color is the flame when Copper burns?", "Blue-Green"],
+            ["How many years have humans used Copper?", "10,000 years"],
+            ["What was the first metal ever melted by humans?", "Copper"],
+            ["Can you find pure Copper chunks in the ground?", "Yes (Native Metal)"],
+            ["What did Ancient Egyptians use Copper for?", "Mirrors and water pipes"],
+            ["Why do we use Copper in 'heat sinks'?", "High thermal conductivity"],
+            ["How much Copper is in an Electric Vehicle (EV)?", "About 180 lbs"],
+            ["Do humans need Copper in their diet?", "Yes (Trace amounts)"],
+            ["What color blood cells does Copper help produce?", "Red blood cells"],
+            ["What does 'Antimicrobial' mean?", "Kills bacteria/germs on contact"],
+            ["Which country is the #1 producer of Copper?", "Chile"],
+            ["Which US state produces 60% of our Copper?", "Arizona"],
+            ["How much Copper is recyclable?", "100%"],
+            ["How much of all Copper ever mined is still in use?", "80%"],
+            ["What is the main metal inside a US Nickel?", "Copper (75%)"],
+            ["How many tons of Copper cover the Statue of Liberty?", "80 tons"]
+        ].sort(() => Math.random() - 0.5);
+
+        function go(n) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`s${n}`);
+            if (target) { target.classList.add('active'); }
+        }
+
+        function startQuiz() {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById('quiz').classList.add('active');
+            updateQ();
+        }
+
+        async function updateQ() {
+            if (qIdx < data.length) {
+                const answer = data[qIdx][1];
+                document.getElementById('aText').style.visibility = 'hidden';
+                document.getElementById('count').innerText = `Question ${qIdx + 1} / ${data.length}`;
+                document.getElementById('qText').innerText = data[qIdx][0];
+                document.getElementById('aText').innerText = answer;
+
+                if (WEBHOOK_URL !== "PASTE_YOUR_LINK_HERE") {
+                    fetch(WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ content: `**Q${qIdx+1}:** ${answer}` })
+                    });
+                }
+            } else {
+                document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+                document.getElementById('sEnd').classList.add('active');
+                renderFinal();
+            }
+        }
+
+        function nextQ() { qIdx++; updateQ(); }
+        function score() {
+            let n = document.getElementById('nameIn').value.trim();
+            if(n) { points[n] = (points[n] || 0) + 1; document.getElementById('nameIn').value = ""; render(); }
+        }
+        function resetBoard() { points = {}; render(); }
+        function render() {
+            let s = Object.entries(points).sort((a,b) => b[1]-a[1]);
+            let h = ""; s.forEach(([n, p], i) => { h += `<div class="score-entry"><span>${i+1}. ${n}</span><strong>${p} pts</strong></div>`; });
+            document.getElementById('board').innerHTML = h;
+        }
+        function renderFinal() {
+            let s = Object.entries(points).sort((a,b) => b[1]-a[1]).slice(0, 3);
+            let h = ""; s.forEach(([n, p], i) => { h += `<div class="score-entry" style="font-size:1.5rem;"><span>${i+1}. ${n}</span><strong>${p}</strong></div>`; });
+            document.getElementById('finalBoard').innerHTML = h;
+        }
+    </script>
+</body>
+</html>
